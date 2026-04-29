@@ -1,3 +1,4 @@
+// Carhub Detailing - Premium Landing Page
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
