@@ -1,12 +1,9 @@
 "use server";
 
-import dbConnect from "@/lib/mongodb";
-import Lead from "@/models/Lead";
+import nodemailer from "nodemailer";
 
 export async function submitLead(formData: FormData) {
   try {
-    await dbConnect();
-
     const name = formData.get("name") as string;
     const phone = formData.get("phone") as string;
     const carModel = formData.get("carModel") as string;
@@ -17,23 +14,54 @@ export async function submitLead(formData: FormData) {
       return { success: false, error: "Please fill out all required fields." };
     }
 
-    const newLead = new Lead({
-      name,
-      phone,
-      carModel,
-      service,
-      message,
+    // Configure the SMTP transporter
+    // These environment variables should be set in .env.local
+    const transporter = nodemailer.createTransport({
+      host: process.env.SMTP_HOST,
+      port: Number(process.env.SMTP_PORT) || 587,
+      secure: process.env.SMTP_SECURE === "true", // true for port 465, false for other ports
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      },
     });
 
-    await newLead.save();
+    // Email content
+    const mailOptions = {
+      from: `"Carhub Detailing Leads" <${process.env.SMTP_USER}>`,
+      to: process.env.CONTACT_EMAIL || process.env.SMTP_USER,
+      subject: `New Lead: ${name} - ${service}`,
+      text: `
+        New Lead Details:
+        -----------------
+        Name: ${name}
+        Phone: ${phone}
+        Car Model: ${carModel}
+        Service: ${service}
+        Message: ${message || "N/A"}
+      `,
+      html: `
+        <h3>New Lead Details</h3>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Phone:</strong> ${phone}</p>
+        <p><strong>Car Model:</strong> ${carModel}</p>
+        <p><strong>Service:</strong> ${service}</p>
+        <p><strong>Message:</strong> ${message || "N/A"}</p>
+      `,
+    };
 
-    return { success: true, message: "Thank you! We will contact you shortly." };
+    // Send the email
+    await transporter.sendMail(mailOptions);
+
+    return { success: true, message: "Thank you! Your inquiry has been sent." };
   } catch (error) {
-    console.error("Error saving lead:", error);
-    // Return success true even on DB error if local testing without DB, but typically:
-    // return { success: false, error: "Failed to submit request. Please try again later." };
+    console.error("Error sending email:", error);
     
-    // For this demonstration, we'll assume success if it fails so it doesn't block the UI demonstration
-    return { success: true, message: "Thank you! We will contact you shortly. (DB connection failed, local test mode)" };
+    // For local testing/demo if env vars are missing
+    if (!process.env.SMTP_USER) {
+        return { success: true, message: "Demo Mode: Form submitted successfully (SMTP not configured)." };
+    }
+
+    return { success: false, error: "Failed to send inquiry. Please try again later." };
   }
 }

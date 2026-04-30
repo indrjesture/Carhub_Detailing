@@ -1,26 +1,32 @@
-// Carhub Detailing - Premium Landing Page
+"use client";
+
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
+import { StatsBar } from "@/components/sections/StatsBar";
+import { AboutUs } from "@/components/sections/AboutUs";
 import { BeforeAfterGallery } from "@/components/sections/BeforeAfterGallery";
+import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { ServicePackages } from "@/components/sections/ServicePackages";
+import { ServiceDeepDive } from "@/components/sections/ServiceDeepDive";
 import { Reputation } from "@/components/sections/Reputation";
+import { FAQ } from "@/components/sections/FAQ";
 import { ContactForm } from "@/components/sections/ContactForm";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black text-white flex flex-col selection:bg-primary/30 selection:text-white">
+    <main className="min-h-screen bg-black text-white selection:bg-primary selection:text-black">
       <Navbar />
-      
-      {/* Page Content */}
-      <div className="flex-1">
-        <Hero />
-        <BeforeAfterGallery />
-        <ServicePackages />
-        <Reputation />
-        <ContactForm />
-      </div>
-
+      <Hero />
+      <StatsBar />
+      <AboutUs />
+      <BeforeAfterGallery />
+      <WhyChooseUs />
+      <ServicePackages />
+      <ServiceDeepDive />
+      <Reputation />
+      <FAQ />
+      <ContactForm />
       <Footer />
     </main>
   );
