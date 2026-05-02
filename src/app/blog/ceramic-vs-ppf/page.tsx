@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Calendar, User, ArrowLeft, Shield, Sparkles, CheckCircle2, AlertCircle, Info } from "lucide-react";
+import { Calendar, User, ArrowLeft, ArrowRight, Shield, Sparkles, CheckCircle2, AlertCircle, Info } from "lucide-react";
 import Link from "next/link";
 
 export default function BlogPost() {
