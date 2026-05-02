@@ -12,9 +12,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
+
 export const metadata: Metadata = {
-  title: "Carhub Detailing | Premium Car Detailing in Ballincollig",
+  title: "Carhub Detailing | Professional Detailing and Valets in Ballincollig",
   description: "Professional valeting and paint protection to give your car a showroom finish in Ballincollig, Cork.",
+  icons: {
+    icon: "/carhub-logo.png",
+    apple: "/carhub-logo.png",
+  },
 };
 
 export default function RootLayout({
@@ -27,7 +33,10 @@ export default function RootLayout({
       lang="en"
       className={`dark ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">{children}</body>
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        {children}
+        <WhatsAppFloat />
+      </body>
     </html>
   );
 }

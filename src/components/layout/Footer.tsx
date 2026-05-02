@@ -1,90 +1,162 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, Globe, MapPin, Phone, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import { Mail, Globe, MapPin, Phone, MessageCircle, Instagram, Facebook, ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
 
 export function Footer() {
+  const currentYear = 2026;
+
   return (
-    <footer className="bg-black border-t border-white/10 py-16 md:py-24">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          {/* Brand */}
-          <div className="space-y-6">
-            <h3 className="text-2xl font-bold tracking-tighter uppercase text-white">
-              Carhub<span className="text-primary">.</span>
+    <footer className="bg-black border-t border-white/10 pt-24 pb-12 relative overflow-hidden">
+      {/* Decorative Background Element */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
+
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        {/* Top Footer Section */}
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-12 mb-24">
+          <div className="max-w-2xl">
+            <Link href="/" className="inline-block mb-8">
+              <Image
+                src="/carhub-logo.png"
+                alt="Carhub Detailing Detailing Logo"
+                width={200}
+                height={60}
+                className="h-16 w-auto object-contain"
+              />
+            </Link>
+            <h3 className="text-3xl md:text-5xl font-bold tracking-tighter text-white mb-6 leading-tight">
+              Precision Detailing for those who <span className="text-primary italic">demand excellence.</span>
             </h3>
-            <p className="text-white/50 text-sm leading-relaxed max-w-xs">
-              Ballincollig's premier automotive detailing studio. Specialized in ceramic protection and paint perfection.
+            <p className="text-white/60 text-lg max-w-xl">
+              Experience the pinnacle of automotive care in Ballincollig. From Graphene coatings to surgical paint correction, we restore your vehicle's soul.
             </p>
-            <div className="flex items-center gap-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:bg-primary hover:text-black transition-all">
-                <Globe size={18} />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:bg-primary hover:text-black transition-all">
-                <Mail size={18} />
-              </a>
+          </div>
+          <div className="flex flex-col items-start lg:items-end gap-6">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/50">Connect with us</p>
+            <div className="flex gap-4">
+              {[
+                { icon: Instagram, href: "#", color: "hover:bg-pink-500" },
+                { icon: Facebook, href: "#", color: "hover:bg-blue-600" },
+                { icon: MessageCircle, href: "https://wa.me/353858206301", color: "hover:bg-[#25D366]" }
+              ].map((social, i) => (
+                <a
+                  key={i}
+                  href={social.href}
+                  className={`w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white/60 transition-all duration-300 ${social.color} hover:text-white hover:scale-110 hover:-translate-y-1`}
+                >
+                  <social.icon size={22} />
+                </a>
+              ))}
             </div>
           </div>
+        </div>
 
-          {/* Explore */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24 border-t border-white/5 pt-16">
+          {/* Services */}
           <div>
-            <h4 className="text-white font-bold uppercase tracking-widest text-xs mb-8">Explore</h4>
+            <h4 className="text-white font-bold uppercase tracking-[0.2em] text-xs mb-10 flex items-center gap-2">
+              <span className="w-8 h-[1px] bg-primary"></span> Our Services
+            </h4>
             <ul className="space-y-4">
-              {["Gallery", "Services", "About Us", "FAQs", "Contact"].map((item) => (
-                <li key={item}>
-                  <Link href={`#${item.toLowerCase().replace(" ", "-")}`} className="text-white/40 hover:text-white text-sm transition-colors">
-                    {item}
+              {[
+                { name: "Full Detailing", href: "/services/detailing" },
+                { name: "Ceramic Coatings", href: "/services/ceramic-coating" },
+                { name: "Paint Correction", href: "/services/paint-correction" },
+                { name: "Headlight Restoration", href: "/services/headlight-restoration" }
+              ].map((item) => (
+                <li key={item.name}>
+                  <Link href={item.href} className="text-white/60 hover:text-primary text-sm transition-all flex items-center gap-2 group">
+                    <ArrowUpRight size={14} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                    {item.name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Areas Served */}
+          {/* Quick Links */}
           <div>
-            <h4 className="text-white font-bold uppercase tracking-widest text-xs mb-8">Areas Served</h4>
+            <h4 className="text-white font-bold uppercase tracking-[0.2em] text-xs mb-10 flex items-center gap-2">
+              <span className="w-8 h-[1px] bg-primary"></span> Quick Links
+            </h4>
             <ul className="space-y-4">
-              {["Ballincollig", "Cork City", "Ovens", "Blarney", "Bishopstown"].map((area) => (
-                <li key={area} className="text-white/40 text-sm flex items-center gap-3">
-                  <MapPin size={14} className="text-primary/40" />
-                  {area}
+              {[
+                { name: "Our Story", href: "/about" },
+                { name: "Project Gallery", href: "/gallery" },
+                { name: "Testimonials", href: "/testimonials" },
+                { name: "Technical Blog", href: "/blog" },
+                { name: "Book a Consultation", href: "/contact" }
+              ].map((item) => (
+                <li key={item.name}>
+                  <Link href={item.href} className="text-white/60 hover:text-primary text-sm transition-all flex items-center gap-2 group">
+                    <ArrowUpRight size={14} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                    {item.name}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact */}
+          {/* Location */}
           <div>
-            <h4 className="text-white font-bold uppercase tracking-widest text-xs mb-8">Contact</h4>
+            <h4 className="text-white font-bold uppercase tracking-[0.2em] text-xs mb-10 flex items-center gap-2">
+              <span className="w-8 h-[1px] bg-primary"></span> Visit Studio
+            </h4>
             <div className="space-y-6">
-              <a href="tel:+3538XXXXXXXX" className="flex items-center gap-4 text-white/50 hover:text-white transition-colors group">
-                <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-primary group-hover:text-black transition-all">
-                  <Phone size={18} />
+              <div className="flex gap-4">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                  <MapPin className="text-primary" size={18} />
                 </div>
-                <div className="flex flex-col">
-                  <span className="text-[10px] uppercase tracking-widest opacity-50 font-bold">Call Us</span>
-                  <span className="text-sm">+353 8X XXX XXXX</span>
+                <p className="text-white/70 text-sm leading-relaxed">
+                  Ballincollig, Cork<br />
+                  P31 DT44, Ireland
+                </p>
+              </div>
+              <div className="flex gap-4">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                  <Mail className="text-primary" size={18} />
                 </div>
-              </a>
-              <a href="https://wa.me/3538XXXXXXXX" className="flex items-center gap-4 text-white/50 hover:text-white transition-colors group">
-                <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-[#25D366] group-hover:text-white transition-all">
-                  <MessageCircle size={18} />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-[10px] uppercase tracking-widest opacity-50 font-bold">WhatsApp</span>
-                  <span className="text-sm">Available 24/7</span>
-                </div>
-              </a>
+                <p className="text-white/70 text-sm leading-relaxed">
+                  info@carhubsdetailing.ie
+                </p>
+              </div>
             </div>
+          </div>
+
+          {/* Direct Line */}
+          <div>
+            <h4 className="text-white font-bold uppercase tracking-[0.2em] text-xs mb-10 flex items-center gap-2">
+              <span className="w-8 h-[1px] bg-primary"></span> Direct Line
+            </h4>
+            <a href="tel:+353858206301" className="group block p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-primary/50 transition-all duration-500">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center text-black">
+                  <Phone size={24} />
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-white/60">Call Anytime</p>
+                  <p className="text-lg font-bold text-white tracking-tighter">+353 85 820 6301</p>
+                </div>
+              </div>
+              <p className="text-xs text-white/60 group-hover:text-white transition-colors">Click to call or book via WhatsApp →</p>
+            </a>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/30 uppercase tracking-widest font-bold">
-          <p>© 2024 Carhub Detailing Ballincollig. All rights reserved.</p>
-          <div className="flex gap-8">
-            <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-white transition-colors">Terms of Service</Link>
+        {/* Bottom Bar */}
+        <div className="pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8">
+          <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+            <p>© {currentYear} CARHUB DETAILING. PROFESSIONAL DETAILING AND VALETS.</p>
+            <div className="flex gap-6">
+              <Link href="/privacy" className="hover:text-white transition-colors underline underline-offset-4 decoration-primary/30">Privacy Policy</Link>
+              <Link href="/terms" className="hover:text-white transition-colors underline underline-offset-4 decoration-primary/30">Terms</Link>
+            </div>
           </div>
+          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/10">
+            Made in Cork. Built for Excellence.
+          </p>
         </div>
       </div>
     </footer>

@@ -39,7 +39,7 @@ export function WhyChooseUs() {
           >
             <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 uppercase tracking-tight">
               Why Ballincollig <br />
-              <span className="text-primary">Trusts Carhub</span>
+              <span className="text-primary">Trusts Carhub Detailing</span>
             </h2>
             <p className="text-white/60 text-lg leading-relaxed max-w-xl">
               At Carhub Detailing, we’ve built our reputation on a simple promise: unmatched quality and uncompromising care. We treat every vehicle as if it were our own.

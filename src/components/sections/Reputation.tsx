@@ -14,14 +14,14 @@ const stats = [
 
 export function Reputation() {
   return (
-    <section id="reviews" className="py-24 bg-black relative overflow-hidden">
+    <section id="testimonials" className="py-24 bg-black relative overflow-hidden">
       {/* Background accents */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
       <div className="absolute -left-40 top-40 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Left Column: Review CTA */}
+          {/* Left Column: Testimonial CTA */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -37,17 +37,17 @@ export function Reputation() {
               Ballincollig's <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/40">
                 Top Rated
-              </span> Detailer
+              </span> Specialist
             </h2>
             <p className="text-white/60 text-lg mb-8 max-w-md leading-relaxed">
-              Our reputation is built on flawless results and obsessive attention to detail. Don't just take our word for it—see what our clients have to say.
+              Our reputation is built on surgical results and obsessive attention to detail. Don't just take our word for it—explore over 100+ customer testimonials.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href="https://g.page/review/..." target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "lg" }), "rounded-full px-8 text-base bg-white text-black hover:bg-white/90")}>
-                Leave a Google Review
+              <a href="/testimonials" className={cn(buttonVariants({ size: "lg" }), "rounded-full px-8 text-base bg-primary text-black hover:bg-white")}>
+                View Testimonials
               </a>
-              <a href="#gallery" className={cn(buttonVariants({ size: "lg", variant: "outline" }), "rounded-full px-8 text-base border-white/20 text-white hover:bg-white/10")}>
-                View Transformations
+              <a href="https://maps.app.goo.gl/eW2BeTTW3J945Ath7" target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "lg", variant: "outline" }), "rounded-full px-8 text-base border-white/20 text-white hover:bg-white/10")}>
+                Leave a Google Review
               </a>
             </div>
           </motion.div>

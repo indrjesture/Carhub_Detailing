@@ -113,9 +113,12 @@ export function ContactForm() {
                   defaultValue=""
                 >
                   <option value="" disabled className="text-gray-500">Select a Service...</option>
-                  <option value="Basic Valet" className="bg-black">Basic Valet</option>
-                  <option value="Full Detail" className="bg-black">Full Detail</option>
-                  <option value="Ceramic Coating" className="bg-black">Ceramic Coating</option>
+                  <option value="Car Wash & Wax" className="bg-black">Car Wash & Wax</option>
+                  <option value="Full Detailing" className="bg-black">Full Detailing</option>
+                  <option value="Ceramic Coatings" className="bg-black">Ceramic Coatings</option>
+                  <option value="Paint Correction" className="bg-black">Paint Correction</option>
+                  <option value="Headlight Restoration" className="bg-black">Headlight Restoration</option>
+                  <option value="Interior & Exterior" className="bg-black">Interior & Exterior</option>
                   <option value="Not Sure" className="bg-black">Not Sure / Other</option>
                 </select>
               </div>

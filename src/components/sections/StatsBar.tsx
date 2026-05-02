@@ -36,7 +36,7 @@ export function StatsBar() {
   ];
 
   return (
-    <section className="py-12 bg-primary text-black">
+    <section className="py-12 bg-primary text-primary-foreground">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {stats.map((stat, index) => (
@@ -51,7 +51,7 @@ export function StatsBar() {
               <div className="text-3xl md:text-5xl font-black mb-1">
                 <Counter value={stat.value} suffix={stat.suffix} />
               </div>
-              <div className="text-xs md:text-sm font-bold uppercase tracking-widest opacity-70">
+              <div className="text-xs md:text-sm font-bold uppercase tracking-widest opacity-90">
                 {stat.label}
               </div>
             </motion.div>

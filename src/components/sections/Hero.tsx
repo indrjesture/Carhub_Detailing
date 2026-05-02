@@ -23,7 +23,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent" />
       </div>
 
-      <div className="container relative z-10 px-4 md:px-6 flex flex-col items-start justify-center pt-20">
+      <div className="container mx-auto relative z-10 px-4 md:px-6 flex flex-col items-start justify-center pt-32">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -57,7 +57,7 @@ export function Hero() {
             transition={{ delay: 0.4, duration: 0.6 }}
             className="flex flex-col sm:flex-row gap-4"
           >
-            <Link href="#contact" className={cn(buttonVariants({ size: "lg" }), "rounded-full px-8 text-base h-14 bg-white text-black hover:bg-white/90 shadow-[0_0_30px_rgba(255,255,255,0.3)] transition-all")}>
+            <Link href="/contact" className={cn(buttonVariants({ size: "lg" }), "rounded-full px-8 text-base h-14 bg-primary text-primary-foreground hover:bg-white hover:text-black shadow-primary/30 transition-all")}>
               Get a Free Quote
             </Link>
             <Link href="#services" className={cn(buttonVariants({ size: "lg", variant: "outline" }), "rounded-full px-8 text-base h-14 border-white/20 bg-black/20 backdrop-blur-md hover:bg-white/10 hover:text-white transition-all")}>

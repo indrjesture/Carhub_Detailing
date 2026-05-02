@@ -16,7 +16,7 @@ export function AboutUs() {
             className="relative aspect-square md:aspect-video lg:aspect-square rounded-3xl overflow-hidden"
           >
             <Image
-              src="/hero-bg.png" // Reusing high-quality asset
+              src="/about-team.png"
               alt="Detailing passion"
               fill
               className="object-cover grayscale hover:grayscale-0 transition-all duration-700"

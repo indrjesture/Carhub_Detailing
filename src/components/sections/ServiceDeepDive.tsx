@@ -26,6 +26,11 @@ const services = [
   },
   {
     id: "item-4",
+    title: "Headlight Restoration",
+    content: "Dull, yellowed headlights are a safety hazard and an eyesore. We use a multi-stage sanding and polishing process to remove oxidation, finished with a UV-resistant coating to keep them crystal clear for years."
+  },
+  {
+    id: "item-5",
     title: "Engine Bay Restoration",
     content: "A clean engine runs cooler and lasts longer. We safely degrease and steam-clean the engine compartment, finishing with a factory-look dressing that protects rubber and plastic components from cracking."
   }

@@ -12,6 +12,7 @@ import { ServiceDeepDive } from "@/components/sections/ServiceDeepDive";
 import { Reputation } from "@/components/sections/Reputation";
 import { FAQ } from "@/components/sections/FAQ";
 import { ContactForm } from "@/components/sections/ContactForm";
+import { GoogleMap } from "@/components/ui/GoogleMap";
 
 export default function Home() {
   return (
@@ -26,6 +27,15 @@ export default function Home() {
       <ServiceDeepDive />
       <Reputation />
       <FAQ />
+      <div className="py-24 bg-black">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center mb-12">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary mb-4">Find Us</p>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight">Our <span className="text-primary italic">Location.</span></h2>
+          </div>
+          <GoogleMap />
+        </div>
+      </div>
       <ContactForm />
       <Footer />
     </main>
